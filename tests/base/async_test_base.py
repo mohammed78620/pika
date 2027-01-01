@@ -32,8 +32,8 @@ def make_stop_on_error_with_self(the_self=None):
     Create a decorator that stops test if the decorated method exits with exception and causes the
     test to fail by re-raising that exception after ioloop exits.
 
-    :param None | AsyncTestCase the_self: if None, will use the first arg of     decorated method if
-    it is an instance of AsyncTestCase, raising     exception otherwise.
+    :param None | AsyncTestCase the_self: if None, will use the first arg of decorated method if it
+        is an instance of AsyncTestCase, raising exception otherwise.
     """
 
     def stop_on_error_with_self_decorator(fun):
@@ -151,8 +151,8 @@ class AsyncTestCase(unittest.TestCase):
         """
         Close the connection and stop the ioloop.
 
-        :param None | Exception error: if not None, will raise the given     exception after ioloop
-        exits.
+        :param None | Exception error: if not None, will raise the given exception after ioloop
+            exits.
         """
         if error is not None:
             if self._public_stop_error_in is None:
@@ -173,9 +173,9 @@ class AsyncTestCase(unittest.TestCase):
             self._stop()
 
     def _run_ioloop(self):
-        """Some tests need to subclass this in order to bootstrap their test
-        logic after we instantiate the connection and assign it to
-        `self.connection`, but before we run the ioloop
+        """Some tests need to subclass this in order to bootstrap their test logic after we
+        instantiate the connection and assign it to `self.connection`, but before we run the
+        ioloop.
         """
         self.connection._nbio.run()
 

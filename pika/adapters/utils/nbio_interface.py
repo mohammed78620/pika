@@ -113,7 +113,9 @@ class AbstractIOServices(abc.ABC):
                    callback: Callable[..., None]) -> AbstractTimerReference:
         """
         Add the callback to the IOLoop timer to be called after delay seconds from the time of call
-        on best-effort basis. Returns a handle to the timeout.
+        on best-effort basis.
+
+        Returns a handle to the timeout.
 
         If two are scheduled for the same time, it's undefined which one will be called first.
 
@@ -144,7 +146,7 @@ class AbstractIOServices(abc.ABC):
         :param family: Socket address family (e.g. ``socket.AF_INET``)
         :param socktype: Socket type (e.g. ``socket.SOCK_STREAM``)
         :param proto: Protocol number (0 for default)
-        :param flags:`socket.getaddrinfo` flags
+        :param flags: `socket.getaddrinfo` flags
         """
 
     @abc.abstractmethod

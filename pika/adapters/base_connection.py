@@ -370,8 +370,9 @@ class BaseConnection(connection.Connection):
                                             error: Exception | None) -> None:
         """
         Handle failure of self-initiated stack bring-up and call
-        `Connection._on_stream_terminated()` if connection is not in closed state yet. Called by
-        adapter layer when the full-stack connection workflow fails.
+        `Connection._on_stream_terminated()` if connection is not in closed state yet.
+
+        Called by adapter layer when the full-stack connection workflow fails.
 
         :param error: Exception (or None) describing the reason for failure or None if the
             connection workflow was aborted.
@@ -393,7 +394,6 @@ class BaseConnection(connection.Connection):
     def _adapter_disconnect_stream(self) -> None:
         """Asynchronously bring down the streaming transport layer and invoke
         `Connection._on_stream_terminated()` asynchronously when complete.
-
         """
         if not self._opened:
             self._abort_connection_workflow()

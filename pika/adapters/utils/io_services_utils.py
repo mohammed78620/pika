@@ -58,25 +58,21 @@ def check_fd_arg(fd: int) -> None:
 
 
 class SocketConnectionMixin:
-    """Implements
-    `pika.adapters.utils.nbio_interface.AbstractIOServices.connect_socket()`
-    on top of
-    `pika.adapters.utils.nbio_interface.AbstractFileDescriptorServices` and
-    basic `pika.adapters.utils.nbio_interface.AbstractIOServices`.
-
+    """Implements `pika.adapters.utils.nbio_interface.AbstractIOServices.connect_socket()` on top of
+    `pika.adapters.utils.nbio_interface.AbstractFileDescriptorServices` and basic
+    `pika.adapters.utils.nbio_interface.AbstractIOServices`.
     """
 
     def connect_socket(
             self, sock: socket.socket, resolved_addr: tuple[str, int],
             on_done: Callable[[BaseException | None],
                               None]) -> AbstractIOReference:
-        """Implement
-        `connect_socket()`.
+        """
+        Implement `connect_socket()`.
 
         :param sock: non-blocking socket to connect
         :param resolved_addr: resolved destination address/port two-tuple
         :param on_done: user callback called upon completion
-
         """
         return _AsyncSocketConnector(nbio=cast(
             'nbio_interface.AbstractFileDescriptorIOServices', self),
@@ -86,11 +82,9 @@ class SocketConnectionMixin:
 
 
 class StreamingConnectionMixin:
-    """Implements
-    `.nbio_interface.AbstractIOServices.create_streaming_connection()` on
-    top of `.nbio_interface.AbstractFileDescriptorServices` and basic
-    `nbio_interface.AbstractIOServices` services.
-
+    """Implements `.nbio_interface.AbstractIOServices.create_streaming_connection()` on top of
+    `.nbio_interface.AbstractFileDescriptorServices` and basic `nbio_interface.AbstractIOServices`
+    services.
     """
 
     def create_streaming_connection(
@@ -103,15 +97,14 @@ class StreamingConnectionMixin:
                                 BaseException)], None],
             ssl_context: ssl.SSLContext | None = None,
             server_hostname: str | None = None) -> AbstractIOReference:
-        """Implement
-        `create_streaming_connection()`.
+        """
+        Implement `create_streaming_connection()`.
 
         :param protocol_factory: factory to create protocol instance
         :param sock: connected socket
         :param on_done: completion callback
         :param ssl_context: SSL context (optional)
         :param server_hostname: server hostname for SSL (optional)
-
         """
         try:
             return _AsyncStreamConnector(nbio=cast(
@@ -931,7 +924,9 @@ class _AsyncTransportBase(AbstractStreamTransport):
     def _initiate_abort(self, error: BaseException | None) -> None:
         """
         Initiate asynchronous abort of the transport that concludes with a call to the protocol's
-        `connection_lost()` method. No flushing of output buffers will take place.
+        `connection_lost()` method.
+
+        No flushing of output buffers will take place.
 
         :param error: None if being canceled by user, including via falsie return value from
             protocol.eof_received; otherwise the exception corresponding to the the failed
@@ -986,6 +981,7 @@ class _AsyncTransportBase(AbstractStreamTransport):
                                       error: BaseException | None) -> None:
         """
         Handle aborting of transport either due to socket error or user- initiated `abort()` call.
+
         Must be called from an I/O loop callback owned by us in order to avoid reentry into user
         code from user's API call into the transport.
 

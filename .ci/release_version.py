@@ -103,7 +103,7 @@ def compute(current: str,
 
     :param current: The version as written in `pyproject.toml`.
     :param how: One of `BUMPS`.
-    :param mode:`release`, `prerelease`, `test` or `dry-run`.
+    :param mode: `release`, `prerelease`, `test` or `dry-run`.
     :param prerelease_tag: Required for `prerelease`, rejected otherwise.
     :param run_number: Required for `test`, which keys a throwaway `.devN` on it.
     :returns: The version to tag and publish.

@@ -70,7 +70,7 @@ def _run(tool: str, *args: str) -> str:
     """
     Run *tool* and return its stdout.
 
-    :param tool:`gh` or `git`.
+    :param tool: `gh` or `git`.
     :param args: Arguments after the tool.
     :returns: Captured stdout.
     :raises ChangelogError: if it fails.
@@ -262,7 +262,7 @@ def milestone_issues(
 
     :param milestone: The milestone title, e.g. `1.5.0`.
     :param gh: Injected `gh` runner.
-    :returns:`(shipped, unplanned)`, both rows with `number`, `title`, `labels` and `closedAt`.
+    :returns: `(shipped, unplanned)`, both rows with `number`, `title`, `labels` and `closedAt`.
     """
     raw = gh('issue',
              'list', '--milestone', milestone, '--state', 'closed', '--limit',
@@ -298,7 +298,7 @@ def merged_in_window(since_date: str,
     earlier version made fourteen subprocesses at about a second each, and ninety-eight in the worst
     case.
 
-    :param since_date:`YYYY-MM-DD`, the start of the window.
+    :param since_date: `YYYY-MM-DD`, the start of the window.
     :param gh: Injected `gh` runner.
     :returns: Maps number to the milestone title, or `''` when it has none.
     """
@@ -407,7 +407,7 @@ def collect(
     :param until: The ref the cross-check range ends at.
     :param git: Injected git runner.
     :param gh: Injected `gh` runner.
-    :returns:`(issues, pulls, report)`, where `report` maps a concern to what raises it.
+    :returns: `(issues, pulls, report)`, where `report` maps a concern to what raises it.
     """
     issues, unplanned = milestone_issues(milestone, gh)
     pulls = milestone_pulls(milestone, gh)

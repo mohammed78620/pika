@@ -86,8 +86,7 @@ class ExampleConsumer:
         """
         This method is called by pika if the connection to RabbitMQ can't be established.
 
-        :param pika.adapters.asyncio_connection.AsyncioConnection _unused_connection:
-           The connection
+        :param pika.adapters.asyncio_connection.AsyncioConnection _unused_connection: The connection
         :param Exception err: The error
         """
         LOGGER.error('Connection open failed: %s', err)

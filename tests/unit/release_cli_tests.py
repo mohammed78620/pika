@@ -32,7 +32,7 @@ def run(argv):
     Run the command line and capture both streams.
 
     :param argv: Arguments after the program name.
-    :returns:`(status, stdout, stderr)`.
+    :returns: `(status, stdout, stderr)`.
     """
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -64,7 +64,7 @@ def _pr_command(version='1.5.0a1', milestone=None, passthrough=(), **overrides):
     Return the `gh pr create` argument vector `cmd_pr` would run.
 
     :param version: What `pyproject.toml` declares.
-    :param milestone:`--milestone`, or None for the derived default.
+    :param milestone: `--milestone`, or None for the derived default.
     :param passthrough: Arguments after `--`.
     :param overrides: Further attributes for the parsed namespace.
     :returns: The captured command, as a list.

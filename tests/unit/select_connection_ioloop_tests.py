@@ -811,7 +811,9 @@ class DefaultPollerSocketEventsTestCase(unittest.TestCase):
 
     @staticmethod
     def safe_connect_nonblocking_socket(sock, addr_pair):
-        """Initiate socket connection, suppressing EINPROGRESS/EWOULDBLOCK :param socket.socket sock
+        """
+        Initiate socket connection, suppressing EINPROGRESS/EWOULDBLOCK :param socket.socket sock.
+
         :param addr_pair: two tuple of address string and port integer.
         """
         try:
@@ -844,10 +846,9 @@ class DefaultPollerSocketEventsTestCase(unittest.TestCase):
         Runs the event loop while varying eventmasks at each socket event callback
 
         :param sock: socket to watch for events
-        :param requested_eventmasks: a mutable list of eventmasks to apply after
-                                     each socket event callback
-        :param msg_prefix: Message prefix to apply when printing watched vs.
-                           indicated events.
+        :param requested_eventmasks: a mutable list of eventmasks to apply after each socket event
+            callback
+        :param msg_prefix: Message prefix to apply when printing watched vs. indicated events.
         """
         ioloop = self.create_ioloop_with_timeout()
 

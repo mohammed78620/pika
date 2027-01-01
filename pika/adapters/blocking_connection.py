@@ -1,8 +1,10 @@
 """
 The blocking connection adapter module implements blocking semantics on top of Pika's core AMQP
-driver. While most of the asynchronous expectations are removed when using the blocking connection
-adapter, it attempts to remain true to the asynchronous RPC nature of the AMQP protocol, supporting
-server sent RPC commands.
+driver.
+
+While most of the asynchronous expectations are removed when using the blocking connection adapter,
+it attempts to remain true to the asynchronous RPC nature of the AMQP protocol, supporting server
+sent RPC commands.
 
 The user facing classes in the module consist of the
 [`BlockingConnection`][pika.adapters.blocking_connection.BlockingConnection]
@@ -311,10 +313,11 @@ class _ConnectionUnblockedEvt(_ConnectionBlockedUnblockedEvtBase):
 class BlockingConnection:
     """
     The BlockingConnection creates a layer on top of Pika's asynchronous core providing methods that
-    will block until their expected response has returned. Due to the asynchronous nature of the
-    `Basic.Deliver` and `Basic.Return` calls from RabbitMQ to your application, you can still
-    implement continuation-passing style asynchronous methods if you'd like to receive messages from
-    RabbitMQ using
+    will block until their expected response has returned.
+
+    Due to the asynchronous nature of the `Basic.Deliver` and `Basic.Return` calls from RabbitMQ to
+    your application, you can still implement continuation-passing style asynchronous methods if
+    you'd like to receive messages from RabbitMQ using
     [`basic_consume`][pika.adapters.blocking_connection.BlockingChannel.basic_consume] or if you
     want to be notified of a delivery failure when using
     [`basic_publish`][pika.adapters.blocking_connection.BlockingChannel.basic_publish].
@@ -562,6 +565,7 @@ class BlockingConnection:
     def _flush_output(self, *waiters: Callable[[], bool]) -> None:
         """
         Flush output and process input while waiting for any of the given callbacks to return true.
+
         The wait is aborted upon connection-close. Otherwise, processing continues until the output
         is flushed AND at least one of the callbacks returns true. If there are no callbacks, then
         processing ends when all output is flushed.
@@ -604,13 +608,14 @@ class BlockingConnection:
                 self._cleanup()
 
     def _request_channel_dispatch(self, channel_number: int) -> None:
-        """Called by BlockingChannel instances to request a call to their
-        _dispatch_events method or to terminate `process_data_events`;
-        BlockingConnection will honor these requests from a safe context.
+        """
+        Called by BlockingChannel instances to request a call to their _dispatch_events method or to
+        terminate `process_data_events`; BlockingConnection will honor these requests from a safe
+        context.
 
-        :param channel_number: positive channel number to request a call
-            to the channel's `_dispatch_events`; a negative channel number to
-            request termination of `process_data_events`
+        :param channel_number: positive channel number to request a call to the channel's
+            `_dispatch_events`; a negative channel number to request termination of
+            `process_data_events`
         """
         self._channels_pending_dispatch.add(channel_number)
 
@@ -641,22 +646,19 @@ class BlockingConnection:
                     impl_channel._get_cookie()._dispatch_events()
 
     def _on_timer_ready(self, evt: _TimerEvt) -> None:
-        """Handle expiry of a timer that was registered via
-        `_adapter_call_later()`
+        """
+        Handle expiry of a timer that was registered via `_adapter_call_later()`
 
         :param evt:
-
         """
         self._ready_events.append(evt)
 
     def _on_threadsafe_callback(self, user_callback: Callable[[],
                                                               None]) -> None:
-        """Handle callback that was registered via
-        `self._impl._adapter_add_callback_threadsafe`.
+        """
+        Handle callback that was registered via `self._impl._adapter_add_callback_threadsafe`.
 
-        :param user_callback: callback passed to our
-            `add_callback_threadsafe` by the application.
-
+        :param user_callback: callback passed to our `add_callback_threadsafe` by the application.
         """
         # Turn it into a 0-delay timeout to take advantage of our existing logic
         # that deals with reentrancy
@@ -964,8 +966,10 @@ class BlockingConnection:
     def sleep(self, duration: float) -> None:
         """
         A safer way to sleep than calling time.sleep() directly that would keep the adapter from
-        ignoring frames sent from the broker. The connection will "sleep" or block the number of
-        seconds specified in duration in small intervals.
+        ignoring frames sent from the broker.
+
+        The connection will "sleep" or block the number of seconds specified in duration in small
+        intervals.
 
         :param duration: The time to sleep in seconds
         """
@@ -983,8 +987,10 @@ class BlockingConnection:
     def channel(self, channel_number: int | None = None) -> BlockingChannel:
         """
         Create a new channel with the next available channel number or pass in a channel number to
-        use. Must be non-zero if you would like to specify but it is recommended that you let Pika
-        manage the channel numbers.
+        use.
+
+        Must be non-zero if you would like to specify but it is recommended that you let Pika manage
+        the channel numbers.
 
         :param channel_number: optional channel number to use
         :raises InvalidChannelNumber: if *channel_number* is neither `None` nor an `int`, or is a
@@ -1276,12 +1282,12 @@ class _QueueConsumerGeneratorInfo:
 
 
 class BlockingChannel:
-    """The BlockingChannel implements blocking semantics for most things that
-    one would use callback-passing-style for with the
-    [`Channel`][pika.channel.Channel] class. In addition,
-    the `BlockingChannel` class implements a generator that allows
-    you to [consume messages](../../examples/blocking_consumer_generator.md)
-    without using callbacks.
+    """
+    The BlockingChannel implements blocking semantics for most things that one would use
+    callback-passing-style for with the [`Channel`][pika.channel.Channel] class.
+
+    In addition, the `BlockingChannel` class implements a generator that allows you to [consume
+    messages](../../examples/blocking_consumer_generator.md) without using callbacks.
 
     Example of creating a BlockingChannel::
 
@@ -1292,7 +1298,6 @@ class BlockingChannel:
 
         # The returned object will be a synchronous channel
         channel = connection.channel()
-
     """
 
     class _RxMessageArgs(NamedTuple):
@@ -1432,6 +1437,7 @@ class BlockingChannel:
     def _flush_output(self, *waiters: Callable[[], bool]) -> None:
         """
         Flush output and process input while waiting for any of the given callbacks to return true.
+
         The wait is aborted upon channel-close or connection-close. Otherwise, processing continues
         until the output is flushed AND at least one of the callbacks returns true. If there are no
         callbacks, then processing ends when all output is flushed.
@@ -1726,8 +1732,10 @@ class BlockingChannel:
                       arguments: dict[str, Any] | None = None) -> str:
         """
         Sends the AMQP command Basic.Consume to the broker and binds messages for the consumer_tag
-        to the consumer callback. If you do not pass in a consumer_tag, one will be automatically
-        generated for you. Returns the consumer tag.
+        to the consumer callback.
+
+        If you do not pass in a consumer_tag, one will be automatically generated for you. Returns
+        the consumer tag.
 
         NOTE: the consumer callbacks are dispatched only in the scope of
         specially-designated methods: see
@@ -2206,7 +2214,9 @@ class BlockingChannel:
     def get_waiting_message_count(self) -> int:
         """
         Returns the number of messages that may be retrieved from the current queue consumer
-        generator via `BlockingChannel.consume` without blocking. NEW in pika 0.10.0.
+        generator via `BlockingChannel.consume` without blocking.
+
+        NEW in pika 0.10.0.
 
         :returns: The number of waiting messages
         """
@@ -2472,6 +2482,7 @@ class BlockingChannel:
     def basic_recover(self, requeue: bool = False) -> None:
         """
         This method asks the server to redeliver all unacknowledged messages on a specified channel.
+
         Zero or more messages may be redelivered. This method replaces the asynchronous Recover.
 
         :param requeue: If False, the message will be redelivered to the original recipient. If
@@ -2659,18 +2670,16 @@ class BlockingChannel:
         """
         Declare queue, create if needed.
 
-        This method creates or checks a queue. When creating a new queue the client can specify various
-        properties that control the durability of the queue and its contents,
-        and the level of sharing for the queue.
+        This method creates or checks a queue. When creating a new queue the client can specify
+        various properties that control the durability of the queue and its contents, and the level
+        of sharing for the queue.
 
-        Use an empty string as the queue name for the broker to auto-generate
-        one. Retrieve this auto-generated queue name from the returned
-        `spec.Queue.DeclareOk` method frame.
+        Use an empty string as the queue name for the broker to auto-generate one. Retrieve this
+        auto-generated queue name from the returned `spec.Queue.DeclareOk` method frame.
 
-        :param queue: The queue name; if empty string, the broker will
-            create a unique queue name
-        :param passive: Only check to see if the queue exists and raise
-          `ChannelClosed` if it doesn't
+        :param queue: The queue name; if empty string, the broker will create a unique queue name
+        :param passive: Only check to see if the queue exists and raise `ChannelClosed` if it
+            doesn't
         :param durable: Survive reboots of the broker
         :param exclusive: Only allow access by the current connection
         :param auto_delete: Delete after consumer cancels or disconnects

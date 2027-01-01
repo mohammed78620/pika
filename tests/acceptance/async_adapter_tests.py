@@ -1172,7 +1172,6 @@ class TestAddCallbackThreadsafeRequestBeforeIOLoopStarts(
     def _run_ioloop(self, *args, **kwargs):
         """We intercept this method from AsyncTestCase in order to call
         _adapter_add_callback_threadsafe before AsyncTestCase starts the ioloop.
-
         """
         self.my_start_time = time_now()
         # Request a callback from our current (ioloop's) thread

@@ -81,7 +81,9 @@ class AbstractSelectorIOLoop(Protocol):
     def call_later(self, delay: float, callback: Callable[..., Any]) -> object:
         """
         Add the callback to the IOLoop timer to be called after delay seconds from the time of call
-        on best-effort basis. Returns a handle to the timeout.
+        on best-effort basis.
+
+        Returns a handle to the timeout.
 
         :param delay: The number of seconds to wait to call callback
         :param callback: The callback method
@@ -140,16 +142,15 @@ class SelectorIOServicesAdapter(io_services_utils.SocketConnectionMixin,
                                 io_services_utils.StreamingConnectionMixin,
                                 nbio_interface.AbstractFileDescriptorIOServices
                                ):
-    """Implements the
-    `AbstractIOServices` interface
-    on top of selector-style native loop having the
+    """
+    Implements the `AbstractIOServices` interface on top of selector-style native loop having the
     `AbstractSelectorIOLoop` interface, such as
-    [`pika.adapters.select_connection.IOLoop`][pika.adapters.select_connection.IOLoop] and `tornado.IOLoop`.
+    [`pika.adapters.select_connection.IOLoop`][pika.adapters.select_connection.IOLoop] and
+    `tornado.IOLoop`.
 
     NOTE:
     `AbstractFileDescriptorServices`
     interface is only required by the mixins.
-
     """
 
     def __init__(self, native_loop: AbstractSelectorIOLoop) -> None:

@@ -1,9 +1,9 @@
-"""Negative fixtures: shapes the exception constructors must reject.
+"""
+Negative fixtures: shapes the exception constructors must reject.
 
-Each offending line carries a `# type: ignore[<code>]`. `mypy` runs here with
-`warn_unused_ignores = True`, so if the constructor ever stops constraining its
-argument the ignore becomes unused and the run fails. See
-`tests/typing/README.md`.
+Each offending line carries a `# type: ignore[<code>]`. `mypy` runs here with `warn_unused_ignores =
+True`, so if the constructor ever stops constraining its argument the ignore becomes unused and the
+run fails. See `tests/typing/README.md`.
 """
 
 from __future__ import annotations

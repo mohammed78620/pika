@@ -870,7 +870,9 @@ class URLParameters(Parameters):
             set_value(single_value)
 
     def _set_url_blocked_connection_timeout(self, value: float) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -881,7 +883,9 @@ class URLParameters(Parameters):
         self.blocked_connection_timeout = blocked_connection_timeout
 
     def _set_url_channel_max(self, value: int) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -891,13 +895,17 @@ class URLParameters(Parameters):
         self.channel_max = channel_max
 
     def _set_url_client_properties(self, value: str) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         self.client_properties = ast.literal_eval(value)
 
     def _set_url_connection_attempts(self, value: int) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -908,7 +916,9 @@ class URLParameters(Parameters):
         self.connection_attempts = connection_attempts
 
     def _set_url_frame_max(self, value: int) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -918,7 +928,9 @@ class URLParameters(Parameters):
         self.frame_max = frame_max
 
     def _set_url_heartbeat(self, value: int) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -928,13 +940,17 @@ class URLParameters(Parameters):
         self.heartbeat = heartbeat_timeout
 
     def _set_url_locale(self, value: str) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         self.locale = value
 
     def _set_url_max_inbound_message_body_size(self, value: str) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -946,7 +962,9 @@ class URLParameters(Parameters):
         self.max_inbound_message_body_size = size
 
     def _set_url_retry_delay(self, value: float) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -956,7 +974,9 @@ class URLParameters(Parameters):
         self.retry_delay = retry_delay
 
     def _set_url_socket_timeout(self, value: float) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -966,7 +986,9 @@ class URLParameters(Parameters):
         self.socket_timeout = socket_timeout
 
     def _set_url_stack_timeout(self, value: float) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         try:
@@ -1029,7 +1051,9 @@ class URLParameters(Parameters):
                                                server_hostname=server_hostname)
 
     def _set_url_tcp_options(self, value: str) -> None:
-        """Deserialize and apply the corresponding query string arg
+        """
+        Deserialize and apply the corresponding query string arg.
+
         :param value: Raw query-string value to deserialize
         """
         self.tcp_options = ast.literal_eval(value)
@@ -1450,8 +1474,10 @@ class Connection(abc.ABC):
     ) -> Channel:
         """
         Create a new channel with the next available channel number or pass in a channel number to
-        use. Must be non-zero if you would like to specify but it is recommended that you let Pika
-        manage the channel numbers.
+        use.
+
+        Must be non-zero if you would like to specify but it is recommended that you let Pika manage
+        the channel numbers.
 
         A closed channel's number may be reused from its on-close callback while the connection
         remains open; the old channel's remaining on-close callbacks still run.
@@ -2194,7 +2220,9 @@ class Connection(abc.ABC):
         """
         Once the Broker sends back a Connection.Tune, we will set our tuning variables that have
         been returned to us and kick off the Heartbeat monitor if required, send our TuneOk and then
-        the Connection. Open rpc call on channel 0.
+        the Connection.
+
+        Open rpc call on channel 0.
 
         :param method_frame: The frame received
         """

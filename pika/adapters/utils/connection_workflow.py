@@ -458,15 +458,13 @@ class AMQPConnector:
         result: (tuple[nbio_interface.AbstractStreamTransport,
                        nbio_interface.AbstractStreamProtocol] | BaseException)
     ) -> None:
-        """Handle asynchronous completion of
-        `AbstractIOServices.create_streaming_connection()`
+        """
+        Handle asynchronous completion of `AbstractIOServices.create_streaming_connection()`
 
-        Reports AMQPConnectorTransportSetupError if transport ([SSL]) setup
-            failed.
+        Reports AMQPConnectorTransportSetupError if transport ([SSL]) setup failed.
 
-        :param result: On success, a two-tuple
-            (transport, protocol); on failure, exception instance.
-
+        :param result: On success, a two-tuple (transport, protocol); on failure, exception
+            instance.
         """
         assert self._conn_params is not None
 
@@ -828,8 +826,9 @@ class AMQPConnectionWorkflow(AbstractAMQPConnectionWorkflow):
     def _start_new_cycle_async(self, first: bool) -> None:
         """
         Start a new workflow cycle (if any more attempts are left) beginning with the first
-        Parameters object in self._connection_configs. If out of attempts, report
-        `AMQPConnectionWorkflowFailed`.
+        Parameters object in self._connection_configs.
+
+        If out of attempts, report `AMQPConnectionWorkflowFailed`.
 
         :param first: if True, don't delay; otherwise delay next attempt by `self._retry_pause`
             seconds.

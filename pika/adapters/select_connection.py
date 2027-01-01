@@ -406,11 +406,9 @@ class IOLoop(AbstractSelectorIOLoop):
         """
         Determine the best poller to use for this environment and instantiate it.
 
-        :param get_wait_seconds: Function for getting the maximum number of
-                                 seconds to wait for IO for use by the poller
-        :param process_timeouts: Function for processing timeouts for use by the
-                                 poller
-
+        :param get_wait_seconds: Function for getting the maximum number of seconds to wait for IO
+            for use by the poller
+        :param process_timeouts: Function for processing timeouts for use by the poller
         :returns: The instantiated poller instance supporting `_PollerBase` API
         """
         poller: _PollerBase | None = None
@@ -448,7 +446,9 @@ class IOLoop(AbstractSelectorIOLoop):
                                                           None]) -> _Timeout:
         """
         Add the callback to the IOLoop timer to be called after delay seconds from the time of call
-        on best-effort basis. Returns a handle to the timeout.
+        on best-effort basis.
+
+        Returns a handle to the timeout.
 
         :param delay: The number of seconds to wait to call callback
         :param callback: The callback method
@@ -584,11 +584,9 @@ class IOLoop(AbstractSelectorIOLoop):
         self._poller.deactivate_poller()
 
     def poll(self) -> None:
-        """[Extension] Wait for events of interest on registered file
-        descriptors until an event of interest occurs or next timer deadline or
-        `_PollerBase._MAX_POLL_TIMEOUT`, whichever is sooner, and dispatch the
-        corresponding event handlers.
-
+        """[Extension] Wait for events of interest on registered file descriptors until an event of
+        interest occurs or next timer deadline or `_PollerBase._MAX_POLL_TIMEOUT`, whichever is
+        sooner, and dispatch the corresponding event handlers.
         """
         self._poller.poll()
 
@@ -907,8 +905,9 @@ class _PollerBase(abc.ABC):
     def _register_fd(self, fileno: int, events: int) -> None:
         """
         The base class invokes this method to notify the implementation to register the file
-        descriptor with the polling object. The request must be ignored if the poller is not
-        activated.
+        descriptor with the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: The event mask (READ, WRITE, ERROR)
@@ -919,7 +918,9 @@ class _PollerBase(abc.ABC):
                           events_to_set: int) -> None:
         """
         The base class invokes this method to notify the implementation to modify an already
-        registered file descriptor. The request must be ignored if the poller is not activated.
+        registered file descriptor.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: absolute events (READ, WRITE, ERROR)
@@ -931,8 +932,9 @@ class _PollerBase(abc.ABC):
     def _unregister_fd(self, fileno: int, events_to_clear: int) -> None:
         """
         The base class invokes this method to notify the implementation to unregister the file
-        descriptor being tracked by the polling object. The request must be ignored if the poller is
-        not activated.
+        descriptor being tracked by the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events_to_clear: The events to clear (READ, WRITE, ERROR)
@@ -1066,8 +1068,9 @@ class SelectPoller(_PollerBase):
     def _register_fd(self, fileno: int, events: int) -> None:
         """
         The base class invokes this method to notify the implementation to register the file
-        descriptor with the polling object. The request must be ignored if the poller is not
-        activated.
+        descriptor with the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: The event mask using READ, WRITE, ERROR
@@ -1080,7 +1083,9 @@ class SelectPoller(_PollerBase):
                           events_to_set: int) -> None:
         """
         The base class invokes this method to notify the implementation to modify an already
-        registered file descriptor. The request must be ignored if the poller is not activated.
+        registered file descriptor.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: absolute events (READ, WRITE, ERROR)
@@ -1094,8 +1099,9 @@ class SelectPoller(_PollerBase):
     def _unregister_fd(self, fileno: int, events_to_clear: int) -> None:
         """
         The base class invokes this method to notify the implementation to unregister the file
-        descriptor being tracked by the polling object. The request must be ignored if the poller is
-        not activated.
+        descriptor being tracked by the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         This is a no-op in SelectPoller.
 
@@ -1191,8 +1197,9 @@ class KQueuePoller(_PollerBase):
     def _register_fd(self, fileno: int, events: int) -> None:
         """
         The base class invokes this method to notify the implementation to register the file
-        descriptor with the polling object. The request must be ignored if the poller is not
-        activated.
+        descriptor with the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: The event mask using READ, WRITE, ERROR
@@ -1207,7 +1214,9 @@ class KQueuePoller(_PollerBase):
                           events_to_set: int) -> None:
         """
         The base class invokes this method to notify the implementation to modify an already
-        registered file descriptor. The request must be ignored if the poller is not activated.
+        registered file descriptor.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: absolute events (READ, WRITE, ERROR)
@@ -1249,8 +1258,9 @@ class KQueuePoller(_PollerBase):
     def _unregister_fd(self, fileno: int, events_to_clear: int) -> None:
         """
         The base class invokes this method to notify the implementation to unregister the file
-        descriptor being tracked by the polling object. The request must be ignored if the poller is
-        not activated.
+        descriptor being tracked by the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events_to_clear: The events to clear (READ, WRITE, ERROR)
@@ -1323,8 +1333,9 @@ class PollPoller(_PollerBase):
     def _register_fd(self, fileno: int, events: int) -> None:
         """
         The base class invokes this method to notify the implementation to register the file
-        descriptor with the polling object. The request must be ignored if the poller is not
-        activated.
+        descriptor with the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: The event mask using READ, WRITE, ERROR
@@ -1337,7 +1348,9 @@ class PollPoller(_PollerBase):
                           events_to_set: int) -> None:
         """
         The base class invokes this method to notify the implementation to modify an already
-        registered file descriptor. The request must be ignored if the poller is not activated.
+        registered file descriptor.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events: absolute events (READ, WRITE, ERROR)
@@ -1351,8 +1364,9 @@ class PollPoller(_PollerBase):
     def _unregister_fd(self, fileno: int, events_to_clear: int) -> None:
         """
         The base class invokes this method to notify the implementation to unregister the file
-        descriptor being tracked by the polling object. The request must be ignored if the poller is
-        not activated.
+        descriptor being tracked by the polling object.
+
+        The request must be ignored if the poller is not activated.
 
         :param fileno: The file descriptor
         :param events_to_clear: The events to clear (READ, WRITE, ERROR)

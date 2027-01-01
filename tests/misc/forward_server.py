@@ -21,8 +21,10 @@ def _trace(fmt, *args):
 
 
 class ForwardServer:
-    """ Implement a TCP/IP forwarding/echo service for testing. Listens for
-    an incoming TCP/IP connection, accepts it, then connects to the given
+    """
+    Implement a TCP/IP forwarding/echo service for testing.
+
+    Listens for an incoming TCP/IP connection, accepts it, then connects to the given
     remote address and forwards data back and forth between the two
     endpoints.
 
@@ -61,8 +63,8 @@ class ForwardServer:
             assert data == "12345", data
 
         worker.join()
-
     """
+
     # Amount of time, in seconds, we're willing to wait for the subprocess
     _SUBPROC_TIMEOUT = 10
 
@@ -149,7 +151,7 @@ class ForwardServer:
         Context manager entry.
 
         Starts the forwarding server
-                :returns: self
+        :returns: self
         """
         return self.start()
 
@@ -244,22 +246,18 @@ def _run_server(local_addr, local_addr_family, local_socket_type,
 
     :param local_addr: listening address
     :param local_addr_family: listening address family; one of socket.AF_*
-    :param local_socket_type: listening socket type; typically
-        socket.SOCK_STREAM
-    :param tuple local_linger_args: SO_LINGER sockoverride for the local
-        connection sockets, to be configured after connection is accepted.
-        Pass None to not change SO_LINGER. Otherwise, its a two-tuple, where the
-        first element is the `l_onoff` switch, and the second element is the
+    :param local_socket_type: listening socket type; typically socket.SOCK_STREAM
+    :param tuple local_linger_args: SO_LINGER sockoverride for the local connection sockets, to be
+        configured after connection is accepted. Pass None to not change SO_LINGER. Otherwise, its a
+        two-tuple, where the first element is the `l_onoff` switch, and the second element is the
         `l_linger` value in seconds
-    :param remote_addr: address of the target server. Pass None to have
-        ForwardServer behave as echo server
-    :param remote_addr_family: address family for connecting to target server;
-        one of socket.AF_*
-    :param remote_socket_type: socket type for connecting to target server;
-        typically socket.SOCK_STREAM
-    :param multiprocessing.Queue queue: queue for depositing the forwarding
-        server's actual listening socket address family and bound address. The
-        parent process waits for this.
+    :param remote_addr: address of the target server. Pass None to have ForwardServer behave as echo
+        server
+    :param remote_addr_family: address family for connecting to target server; one of socket.AF_*
+    :param remote_socket_type: socket type for connecting to target server; typically
+        socket.SOCK_STREAM
+    :param multiprocessing.Queue queue: queue for depositing the forwarding server's actual
+        listening socket address family and bound address. The parent process waits for this.
     """
 
     # NOTE: We define _ThreadedTCPServer class as a closure in order to

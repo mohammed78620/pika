@@ -356,7 +356,7 @@ def signing_key(override: str) -> str:
     """
     Return the key to sign with.
 
-    :param override:`--sign-key`, or empty to read git's configuration.
+    :param override: `--sign-key`, or empty to read git's configuration.
     :returns: The signing key.
     :raises CheckFailed: if neither supplies one.
     """

@@ -115,14 +115,12 @@ class _AsyncioIOServicesAdapter(io_services_utils.SocketConnectionMixin,
                                 io_services_utils.StreamingConnectionMixin,
                                 nbio_interface.AbstractFileDescriptorIOServices
                                ):
-    """Implements
-    `AbstractIOServices` interface
-    on top of `asyncio`.
+    """
+    Implements `AbstractIOServices` interface on top of `asyncio`.
 
     NOTE:
     `AbstractFileDescriptorServices`
     interface is only required by the mixins.
-
     """
 
     def __init__(self, loop: asyncio.AbstractEventLoop | None = None) -> None:
@@ -303,7 +301,9 @@ class _AsyncioIOReference(nbio_interface.AbstractIOReference):
         self._future = future
 
         def on_done_adapter(future: asyncio.Future) -> None:
-            """Handle completion callback from the future instance
+            """
+            Handle completion callback from the future instance.
+
             :param future: The future that completed
             """
             # NOTE: Asyncio schedules callback for cancelled futures, but pika

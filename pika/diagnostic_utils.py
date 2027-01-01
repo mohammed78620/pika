@@ -13,8 +13,8 @@ F = TypeVar('F', bound=Callable[..., Any])
 
 
 def create_log_exception_decorator(logger: logging.Logger) -> Callable[[F], F]:
-    """Create a decorator that logs and reraises any exceptions that escape
-    the decorated function
+    """
+    Create a decorator that logs and reraises any exceptions that escape the decorated function.
 
     :param logger:
     :returns: the decorator
@@ -30,7 +30,6 @@ def create_log_exception_decorator(logger: logging.Logger) -> Callable[[F], F]:
     @_log_exception
     def my_func_or_method():
         raise Exception('Oops!')
-
     """
 
     def log_exception(func: F) -> F:

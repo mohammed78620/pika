@@ -28,8 +28,10 @@ class HeartbeatChecker:
     def __init__(self, connection: Connection, timeout) -> None:
         """
         Create an object that will check for activity on the provided connection as well as receive
-        heartbeat frames from the broker. The timeout parameter defines a window within which this
-        activity must happen. If not, the connection is considered dead and closed.
+        heartbeat frames from the broker.
+
+        The timeout parameter defines a window within which this activity must happen. If not, the
+        connection is considered dead and closed.
 
         The value must be >= 1. The value passed for timeout is also used to calculate an interval
         at which a heartbeat frame is sent to the broker. The interval is equal to the timeout value

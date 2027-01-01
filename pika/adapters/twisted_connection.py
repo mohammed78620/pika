@@ -257,8 +257,10 @@ class TwistedChannel:
     ) -> Callable[..., defer.Deferred[Any]]:
         """
         Wrap Pika's Channel method to make it return a Deferred that fires when the method completes
-        and errbacks if the channel gets closed. If the original method's callback would receive
-        more than one argument, the Deferred fires with a tuple of argument values.
+        and errbacks if the channel gets closed.
+
+        If the original method's callback would receive more than one argument, the Deferred fires
+        with a tuple of argument values.
 
         :param name: Attribute name to look up on the underlying channel
         :param on_late_reply: Called with the reply instead, if the Deferred was cancelled first.
@@ -718,6 +720,7 @@ class TwistedChannel:
     def basic_recover(self, requeue: bool = False) -> defer.Deferred[Any]:
         """
         This method asks the server to redeliver all unacknowledged messages on a specified channel.
+
         Zero or more messages may be redelivered. This method replaces the asynchronous Recover.
 
         :param requeue: If False, the message will be redelivered to the original recipient. If
@@ -778,8 +781,9 @@ class TwistedChannel:
     ) -> None:
         """
         Invoked by pika when RabbitMQ responds to a Basic.Publish RPC command, passing in either a
-        Basic.Ack or Basic.Nack frame with the delivery tag of the message that was published. The
-        delivery tag is an integer counter indicating the message number that was sent on the
+        Basic.Ack or Basic.Nack frame with the delivery tag of the message that was published.
+
+        The delivery tag is an integer counter indicating the message number that was sent on the
         channel via Basic.Publish. Here we're just doing house keeping to keep track of stats and
         remove message numbers that we expect a delivery confirmation of from the list used to keep
         track of messages that are pending confirmation.
@@ -1008,15 +1012,13 @@ class TwistedChannel:
         """
         Declare queue, create if needed.
 
-        This method creates or checks a queue. When creating a new queue the client can specify various
-        properties that control the durability of the queue and its contents,
-        and the level of sharing for the queue.
+        This method creates or checks a queue. When creating a new queue the client can specify
+        various properties that control the durability of the queue and its contents, and the level
+        of sharing for the queue.
 
-        Use an empty string as the queue name for the broker to auto-generate
-        one
+        Use an empty string as the queue name for the broker to auto-generate one
 
-        :param queue: The queue name; if empty string, the broker will
-            create a unique queue name
+        :param queue: The queue name; if empty string, the broker will create a unique queue name
         :param passive: Only check to see if the queue exists
         :param durable: Survive reboots of the broker
         :param exclusive: Only allow access by the current connection
@@ -1319,8 +1321,10 @@ class TwistedProtocolConnection(protocol.Protocol):
                 channel_number: int | None = None) -> Deferred[TwistedChannel]:
         """
         Create a new channel with the next available channel number or pass in a channel number to
-        use. Must be non-zero if you would like to specify but it is recommended that you let Pika
-        manage the channel numbers. An invalid *channel_number*, or a channel beyond the negotiated
+        use.
+
+        Must be non-zero if you would like to specify but it is recommended that you let Pika manage
+        the channel numbers. An invalid *channel_number*, or a channel beyond the negotiated
         `channel_max` count, raises from this call rather than failing the returned Deferred.
 
         Cancelling the returned Deferred before it fires, or a timeout added with `addTimeout`,

@@ -1,7 +1,6 @@
 """
-Test stubs for running tests against all supported adaptations of
-nbio_interface.AbstractIOServices and variations such as without SSL and
-with SSL.
+Test stubs for running tests against all supported adaptations of nbio_interface.AbstractIOServices
+and variations such as without SSL and with SSL.
 
 Usage example:
 
@@ -19,7 +18,6 @@ class TestGetNativeIOLoop(unittest.TestCase,
         self.assertIsNotNone(self._native_loop)
         self.assertIs(native_loop, self._native_loop)
 ```
-
 """
 
 import contextlib

@@ -304,7 +304,9 @@ class _GeventSelectorIOLoop(AbstractSelectorIOLoop):
     def call_later(self, delay: float, callback: Callable[[], None]) -> Any:
         """
         Add the callback to the IOLoop timer to be called after delay seconds from the time of call
-        on best-effort basis. Returns a handle to the timeout.
+        on best-effort basis.
+
+        Returns a handle to the timeout.
 
         :param delay: The number of seconds to wait to call callback
         :param callback: The callback method
@@ -452,12 +454,12 @@ class _GeventAddressResolver:
         Initialize the `_GeventAddressResolver`.
 
         :param native_loop:
-        :param host:`see socket.getaddrinfo()`
-        :param port:`see socket.getaddrinfo()`
-        :param family:`see socket.getaddrinfo()`
-        :param socktype:`see socket.getaddrinfo()`
-        :param proto:`see socket.getaddrinfo()`
-        :param flags:`see socket.getaddrinfo()`
+        :param host: `see socket.getaddrinfo()`
+        :param port: `see socket.getaddrinfo()`
+        :param family: `see socket.getaddrinfo()`
+        :param socktype: `see socket.getaddrinfo()`
+        :param proto: `see socket.getaddrinfo()`
+        :param flags: `see socket.getaddrinfo()`
         :param on_done: on_done(records|BaseException) callback for reporting result from the given
             I/O loop. The single arg will be either an exception object (check for `BaseException`)
             in case of failure or the result returned by `socket.getaddrinfo()`.

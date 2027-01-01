@@ -156,7 +156,9 @@ class Channel:
                      one_shot: bool = True) -> None:
         """
         Pass in a callback handler and a list replies from the RabbitMQ broker which you'd like the
-        callback notified of. Callbacks should allow for the frame parameter to be passed in.
+        callback notified of.
+
+        Callbacks should allow for the frame parameter to be passed in.
 
         :param callback: The callback to call
         :param replies: The replies to get a callback for
@@ -168,6 +170,7 @@ class Channel:
     def add_on_cancel_callback(self, callback: _OnCancelCallback) -> None:
         """
         Pass a callback function that will be called when the basic_cancel is sent by the server.
+
         The callback function should receive a frame parameter.
 
         :param callback: The callback to call on Basic.Cancel from broker
@@ -201,8 +204,9 @@ class Channel:
     def add_on_flow_callback(self, callback: _OnFlowCallback) -> None:
         """
         Pass a callback function that will be called when Channel.Flow is called by the remote
-        server. Note that newer versions of RabbitMQ will not issue this but instead use TCP
-        backpressure.
+        server.
+
+        Note that newer versions of RabbitMQ will not issue this but instead use TCP backpressure.
 
         :param callback: The callback function
         """
@@ -260,7 +264,7 @@ class Channel:
         [`add_on_cancel_callback`][pika.channel.Channel.add_on_cancel_callback].
 
         :param callback: The callback to remove
-        :returns:``True`` if the callback was removed, ``False`` if it was absent
+        :returns: ``True`` if the callback was removed, ``False`` if it was absent
         """
         return self.callbacks.remove_matching(self.channel_number,
                                               spec.Basic.Cancel,
@@ -272,7 +276,7 @@ class Channel:
         [`add_on_close_callback`][pika.channel.Channel.add_on_close_callback].
 
         :param callback: The callback to remove
-        :returns:``True`` if the callback was removed, ``False`` if it was absent
+        :returns: ``True`` if the callback was removed, ``False`` if it was absent
         """
         return self.callbacks.remove_matching(self.channel_number,
                                               '_on_channel_close',
@@ -284,7 +288,7 @@ class Channel:
         [`add_on_flow_callback`][pika.channel.Channel.add_on_flow_callback].
 
         :param callback: The callback to remove
-        :returns:``True`` if the callback was removed, ``False`` if it was absent
+        :returns: ``True`` if the callback was removed, ``False`` if it was absent
         """
         return self.callbacks.remove_matching(self.channel_number,
                                               spec.Channel.Flow,
@@ -296,7 +300,7 @@ class Channel:
         [`add_on_return_callback`][pika.channel.Channel.add_on_return_callback].
 
         :param callback: The callback to remove
-        :returns:``True`` if the callback was removed, ``False`` if it was absent
+        :returns: ``True`` if the callback was removed, ``False`` if it was absent
         """
         return self.callbacks.remove_matching(self.channel_number, '_on_return',
                                               lambda cb: cb == callback)
@@ -425,8 +429,10 @@ class Channel:
                       callback: _OnBasicConsumeCallback | None = None) -> str:
         """
         Sends the AMQP 0-9-1 command Basic.Consume to the broker and binds messages for the
-        consumer_tag to the consumer callback. If you do not pass in a consumer_tag, one will be
-        automatically generated for you. Returns the consumer tag.
+        consumer_tag to the consumer callback.
+
+        If you do not pass in a consumer_tag, one will be automatically generated for you. Returns
+        the consumer tag.
 
         A delivery whose headers nest tables and arrays more than 32 deep never reaches
         *on_message_callback*. While the consumer is active on an open channel, the delivery is
@@ -652,7 +658,7 @@ class Channel:
             it. The prefetch-count is ignored by consumers who have enabled the no-ack option.
         :param global_qos: Should the QoS be shared across all consumers on the channel.
         :param callback: The callback to call for Basic.QosOk response
-        :returns:``None``. Method frame from the Basic.Qos-ok response is delivered to ``callback``
+        :returns: ``None``. Method frame from the Basic.Qos-ok response is delivered to ``callback``
             when provided.
         :raises ValueError:
         """
@@ -687,13 +693,14 @@ class Channel:
                       callback: _OnBasicRecoverCallback | None = None) -> None:
         """
         This method asks the server to redeliver all unacknowledged messages on a specified channel.
+
         Zero or more messages may be redelivered. This method replaces the asynchronous Recover.
 
         :param requeue: If False, the message will be redelivered to the original recipient. If
             True, the server will attempt to requeue the message, potentially then delivering it to
             an alternative subscriber.
         :param callback: callback(pika.frame.Method) for method Basic.RecoverOk
-        :returns:``None``. Method frame from the Basic.Recover-ok response is delivered to
+        :returns: ``None``. Method frame from the Basic.Recover-ok response is delivered to
             ``callback`` when provided.
         :raises ValueError:
         """
@@ -834,7 +841,7 @@ class Channel:
         :param routing_key: The routing key to bind on
         :param arguments: Custom key/value pair arguments for the binding
         :param callback: callback(pika.frame.Method) for method Exchange.BindOk
-        :returns:``None``. Method frame from the Exchange.Bind-ok response is delivered to
+        :returns: ``None``. Method frame from the Exchange.Bind-ok response is delivered to
             ``callback`` when synchronous (no ok frame in nowait mode).
         :raises ValueError:
         """
@@ -903,7 +910,7 @@ class Channel:
         :param exchange: The exchange name
         :param if_unused: only delete if the exchange is unused
         :param callback: callback(pika.frame.Method) for method Exchange.DeleteOk
-        :returns:``None``. Method frame from the Exchange.Delete-ok response is delivered to
+        :returns: ``None``. Method frame from the Exchange.Delete-ok response is delivered to
             ``callback`` when synchronous (no ok frame in nowait mode).
         :raises TypeError: if *exchange* is neither a str nor bytes, or *callback* is not callable
             and not ``None``.
@@ -931,7 +938,7 @@ class Channel:
         :param routing_key: The routing key to unbind
         :param arguments: Custom key/value pair arguments for the binding
         :param callback: callback(pika.frame.Method) for method Exchange.UnbindOk
-        :returns:``None``. Method frame from the Exchange.Unbind-ok response is delivered to
+        :returns: ``None``. Method frame from the Exchange.Unbind-ok response is delivered to
             ``callback`` when synchronous (no ok frame in nowait mode).
         :raises TypeError: if *destination* or *source* is neither a str nor bytes, or *callback* is
             not callable and not ``None``.
@@ -1008,8 +1015,8 @@ class Channel:
         :param routing_key: The routing key to bind on
         :param arguments: Custom key/value pair arguments for the binding
         :param callback: callback(pika.frame.Method) for method Queue.BindOk
-        :returns:``None``. Method frame from the Queue.Bind-ok response is delivered to ``callback``
-            when synchronous (no ok frame in nowait mode).
+        :returns: ``None``. Method frame from the Queue.Bind-ok response is delivered to
+            ``callback`` when synchronous (no ok frame in nowait mode).
         :raises ValueError:
         """
         validators.require_string(queue, 'queue')
@@ -1034,24 +1041,21 @@ class Channel:
         """
         Declare queue, create if needed.
 
-        This method creates or checks a queue. When creating a new queue the client can specify various
-        properties that control the durability of the queue and its contents,
-        and the level of sharing for the queue.
+        This method creates or checks a queue. When creating a new queue the client can specify
+        various properties that control the durability of the queue and its contents, and the level
+        of sharing for the queue.
 
-        Use an empty string as the queue name for the broker to auto-generate
-        one
+        Use an empty string as the queue name for the broker to auto-generate one
 
-        :param queue: The queue name; if empty string, the broker will
-            create a unique queue name
+        :param queue: The queue name; if empty string, the broker will create a unique queue name
         :param passive: Only check to see if the queue exists
         :param durable: Survive reboots of the broker
         :param exclusive: Only allow access by the current connection
         :param auto_delete: Delete after consumer cancels or disconnects
         :param arguments: Custom key/value arguments for the queue
         :param callback: callback(pika.frame.Method) for method Queue.DeclareOk
-        :returns: ``None``. Method frame from the Queue.Declare-ok response is
-            delivered to ``callback`` when synchronous (no ok frame in nowait
-            mode).
+        :returns: ``None``. Method frame from the Queue.Declare-ok response is delivered to
+            ``callback`` when synchronous (no ok frame in nowait mode).
         :raises ValueError:
         """
         validators.require_string(queue, 'queue')
@@ -1082,7 +1086,7 @@ class Channel:
         :param if_unused: only delete if it's unused
         :param if_empty: only delete if the queue is empty
         :param callback: callback(pika.frame.Method) for method Queue.DeleteOk
-        :returns:``None``. Method frame from the Queue.Delete-ok response is delivered to
+        :returns: ``None``. Method frame from the Queue.Delete-ok response is delivered to
             ``callback`` when synchronous (no ok frame in nowait mode).
         :raises ValueError:
         """
@@ -1102,7 +1106,7 @@ class Channel:
 
         :param queue: The queue to purge
         :param callback: callback(pika.frame.Method) for method Queue.PurgeOk
-        :returns:``None``. Method frame from the Queue.Purge-ok response is delivered to
+        :returns: ``None``. Method frame from the Queue.Purge-ok response is delivered to
             ``callback`` when synchronous (no ok frame in nowait mode).
         :raises ValueError:
         """
@@ -1126,7 +1130,7 @@ class Channel:
         :param routing_key: The routing key to unbind
         :param arguments: Custom key/value pair arguments for the binding
         :param callback: callback(pika.frame.Method) for method Queue.UnbindOk
-        :returns:``None``. Method frame from the Queue.Unbind-ok response is delivered to
+        :returns: ``None``. Method frame from the Queue.Unbind-ok response is delivered to
             ``callback`` when provided.
         :raises TypeError: if *queue* is not a str, *exchange* is neither a str nor bytes, or
             *callback* is not callable and not ``None``.
@@ -1147,7 +1151,7 @@ class Channel:
         Commit a transaction.
 
         :param callback: callback(pika.frame.Method) for method Tx.CommitOk
-        :returns:``None``. Method frame from the Tx.Commit-ok response is delivered to ``callback``
+        :returns: ``None``. Method frame from the Tx.Commit-ok response is delivered to ``callback``
             when provided.
         :raises ValueError:
         """
@@ -1161,7 +1165,7 @@ class Channel:
         Rollback a transaction.
 
         :param callback: callback(pika.frame.Method) for method Tx.RollbackOk
-        :returns:``None``. Method frame from the Tx.Rollback-ok response is delivered to
+        :returns: ``None``. Method frame from the Tx.Rollback-ok response is delivered to
             ``callback`` when provided.
         :raises ValueError:
         """
@@ -1177,7 +1181,7 @@ class Channel:
         at least once on a channel before using the Commit or Rollback methods.
 
         :param callback: callback(pika.frame.Method) for method Tx.SelectOk
-        :returns:``None``. Method frame from the Tx.Select-ok response is delivered to ``callback``
+        :returns: ``None``. Method frame from the Tx.Select-ok response is delivered to ``callback``
             when provided.
         :raises ValueError:
         """
@@ -1210,8 +1214,10 @@ class Channel:
     def _add_on_cleanup_callback(self, callback: Callable[..., Any]) -> None:
         """
         For internal use only (e.g., Connection needs to remove closed channels from its channel
-        container). Pass a callback function that will be called when the channel is being cleaned
-        up, possibly during a close callback that reuses its number.
+        container).
+
+        Pass a callback function that will be called when the channel is being cleaned up, possibly
+        during a close callback that reuses its number.
 
         :param callback: The callback to call, having the
             signature: callback(channel)
@@ -1289,8 +1295,9 @@ class Channel:
     def _handle_content_frame(self, frame_value: frame.Frame) -> None:
         """
         This is invoked by the connection when frames that are not registered with the
-        CallbackManager have been found. This should only be the case when the frames are related to
-        content delivery.
+        CallbackManager have been found.
+
+        This should only be the case when the frames are related to content delivery.
 
         The _content_assembler will be invoked which will return the fully formed message in three
         parts when all of the body frames have been received.
@@ -1422,8 +1429,10 @@ class Channel:
         """
         Handle meta-close request from either a remote Channel.Close from the broker (when a pending
         Channel.Close method is queued for execution) or a Connection's cleanup logic after sudden
-        connection loss. We use this opportunity to transition to CLOSED state, clean up the
-        channel, and dispatch the on-channel-closed callbacks.
+        connection loss.
+
+        We use this opportunity to transition to CLOSED state, clean up the channel, and dispatch
+        the on-channel-closed callbacks.
 
         :param reason: Exception describing the reason for closing.
         """
@@ -1561,9 +1570,10 @@ class Channel:
     def _on_openok(self, method_frame: frame.Method) -> None:
         """
         Called by our callback handler when we receive a Channel.OpenOk and subsequently calls our
-        _on_openok_callback which was passed into the Channel constructor. The reason we do this is
-        because we want to make sure that the on_open_callback parameter passed into the Channel
-        constructor is not the first callback we make.
+        _on_openok_callback which was passed into the Channel constructor.
+
+        The reason we do this is because we want to make sure that the on_open_callback parameter
+        passed into the Channel constructor is not the first callback we make.
 
         Suppress the state transition and callback if channel is already in CLOSING state.
 
@@ -1624,6 +1634,7 @@ class Channel:
     def _drain_blocked_methods_on_remote_close(self) -> None:
         """
         This is called when the broker sends a Channel.Close while the client is in CLOSING state.
+
         This method checks the blocked method queue for a pending client-initiated Channel.Close
         method and ensures its callbacks are processed, but does not send the method to the broker.
 
@@ -1768,7 +1779,9 @@ class Channel:
     def _set_cookie(self, cookie: object) -> None:
         """
         Used by wrapper layer (e.g., `BlockingConnection`) to link the channel implementation back
-        to the proxy. See `_get_cookie`.
+        to the proxy.
+
+        See `_get_cookie`.
 
         :param cookie: an opaque value; typically a proxy channel implementation instance (e.g.,
             `BlockingChannel` instance)
@@ -1809,8 +1822,9 @@ class ContentFrameAssembler:
     ) -> tuple[frame.Method, frame.Header, bytes] | None:
         """
         Invoked by the Channel object when passed frames that are not setup in the rpc process and
-        that don't have explicit reply types defined. This includes Basic.Publish, Basic.GetOk and
-        Basic.Return.
+        that don't have explicit reply types defined.
+
+        This includes Basic.Publish, Basic.GetOk and Basic.Return.
 
         :param frame_value: The frame to process
         """

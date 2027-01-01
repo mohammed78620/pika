@@ -287,7 +287,7 @@ def invoke(argv):
     Run one operation and capture both streams.
 
     :param argv: Arguments after the program name.
-    :returns:`(status, stdout, stderr)`.
+    :returns: `(status, stdout, stderr)`.
     """
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

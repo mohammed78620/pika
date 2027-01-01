@@ -223,7 +223,9 @@ class ExamplePublisher:
     def enable_delivery_confirmations(self):
         """
         Send the Confirm.Select RPC method to RabbitMQ to enable delivery confirmations on the
-        channel. The only way to turn this off is to close the channel and create a new one.
+        channel.
+
+        The only way to turn this off is to close the channel and create a new one.
 
         When the message is confirmed from RabbitMQ, the on_delivery_confirmation method will be
         invoked passing in a Basic.Ack or Basic.Nack method from RabbitMQ that will indicate which
@@ -235,8 +237,9 @@ class ExamplePublisher:
     def on_delivery_confirmation(self, method_frame):
         """
         Invoked by pika when RabbitMQ responds to a Basic.Publish RPC command, passing in either a
-        Basic.Ack or Basic.Nack frame with the delivery tag of the message that was published. The
-        delivery tag is an integer counter indicating the message number that was sent on the
+        Basic.Ack or Basic.Nack frame with the delivery tag of the message that was published.
+
+        The delivery tag is an integer counter indicating the message number that was sent on the
         channel via Basic.Publish. Here we're just doing house keeping to keep track of stats and
         remove message numbers that we expect a delivery confirmation of from the list used to keep
         track of messages that are pending confirmation.
@@ -282,8 +285,10 @@ class ExamplePublisher:
     def publish_message(self):
         """
         If the class is not stopping, publish a message to RabbitMQ, appending a list of deliveries
-        with the message number that was sent. This list will be used to check for delivery
-        confirmations in the on_delivery_confirmations method.
+        with the message number that was sent.
+
+        This list will be used to check for delivery confirmations in the on_delivery_confirmations
+        method.
 
         Once the message has been sent, schedule another message to be sent. The main reason I put
         scheduling in was just so you can get a good idea of how the process is flowing by slowing

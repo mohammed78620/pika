@@ -597,7 +597,7 @@ class _BoundedWorkPool:
 
         :param timeout: Seconds for the whole drain, the enqueue and the wait together. ``None``
             waits indefinitely.
-        :returns:``True`` if the queued work completed. ``False`` if *timeout* expired, if the pool
+        :returns: ``True`` if the queued work completed. ``False`` if *timeout* expired, if the pool
             is already shut down, if the queue stayed full, or if called from the pool's own worker
             thread, where waiting could never succeed: the marker cannot run until the calling
             callback returns.
@@ -875,8 +875,8 @@ class Channel:
         lets that other channel's queue grow during the drain, which is the starvation
         `Connection._shutdown_all_consumer_pools` avoids for the same reason.
 
-        :param deadline:`time.monotonic` value the cancellations must finish by, or ``None`` to wait
-            indefinitely.
+        :param deadline: `time.monotonic` value the cancellations must finish by, or ``None`` to
+            wait indefinitely.
         """
         asked: list[set[str]] = [set()]
         issued = threading.Event()
@@ -944,7 +944,7 @@ class Channel:
         a return arriving between this and the close is still accepted; the caller's own post-close
         shutdown runs those.
 
-        :param deadline:`time.monotonic` value the drain must finish by, or ``None`` to wait
+        :param deadline: `time.monotonic` value the drain must finish by, or ``None`` to wait
             indefinitely.
         """
         remaining = _remaining(deadline)
@@ -992,8 +992,8 @@ class Channel:
         that costs nothing, because a drain cannot land an acknowledgement through a broker that is
         not answering either.
 
-        :param deadline:`time.monotonic` value the whole quiesce must finish by, or ``None`` to wait
-            indefinitely.
+        :param deadline: `time.monotonic` value the whole quiesce must finish by, or ``None`` to
+            wait indefinitely.
         """
         self._cancel_consumers(deadline)
         self._drain_pool(deadline)
@@ -1048,10 +1048,9 @@ class Channel:
         """
         Remove a waiter from the blocking list.
 
-        :param ready: Threading event signalling that the RPC response has
-            arrived
-        :param error: list containing an exception if the RPC response was an
-            error, or None if it was successful
+        :param ready: Threading event signalling that the RPC response has arrived
+        :param error: list containing an exception if the RPC response was an error, or None if it
+            was successful
         """
         with self._wrapper._channel_waiters_lock:
             try:
@@ -1334,7 +1333,8 @@ class Channel:
         global_qos: bool = False,
         timeout: float | None = DEFAULT_RPC_TIMEOUT
     ) -> frame.Method[spec.Basic.QosOk]:
-        """Set channel QoS and block until Basic.QosOk arrives.
+        """
+        Set channel QoS and block until Basic.QosOk arrives.
 
         Safe to call from any thread.
 
@@ -2205,7 +2205,8 @@ class Channel:
 
 
 class Connection:
-    """Pika connection that is safe to use from multiple threads.
+    """
+    Pika connection that is safe to use from multiple threads.
 
     .. note:: Each instance starts a background thread named
         ``pika-ioloop-N`` (where *N* is a per-process sequence number)

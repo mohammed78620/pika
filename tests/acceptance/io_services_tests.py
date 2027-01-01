@@ -60,7 +60,9 @@ class AsyncServicesTestBase(unittest.TestCase):
 
     @staticmethod
     def safe_connect_nonblocking_socket(sock, addr_pair):
-        """Initiate socket connection, suppressing EINPROGRESS/EWOULDBLOCK :param socket.socket sock
+        """
+        Initiate socket connection, suppressing EINPROGRESS/EWOULDBLOCK :param socket.socket sock.
+
         :param addr_pair: two tuple of address string and port integer.
         """
         try:
@@ -1082,7 +1084,7 @@ class TestStreamConnectorProtocolInterfaceFailsBase(StreamingTestBase):
 
         :param nbio_interface.AbstractIOServices nbio:
         :param socket.socket sock: connected socket
-        :param on_create_done:`create_streaming_connection()` completion function.
+        :param on_create_done: `create_streaming_connection()` completion function.
         :param proto_constructor_exc: None or exception to raise in constructor
         :param proto_connection_made_exc: None or exception to raise in `connection_made()`
         :param proto_eof_received_exc: None or exception to raise in `eof_received()`

@@ -13,10 +13,10 @@ DEFAULT_TEST_TIMEOUT = 15
 
 
 def create_run_in_thread_decorator(test_timeout=None):
-    """Create a decorator that will run the decorated method in a thread via
-    `_ThreadedTestWrapper` and return the value that is returned by the
-    given function, unless it exits with exception or times out, in which
-    case AssertionError will be raised
+    """
+    Create a decorator that will run the decorated method in a thread via `_ThreadedTestWrapper` and
+    return the value that is returned by the given function, unless it exits with exception or times
+    out, in which case AssertionError will be raised.
 
     :param int | float | None test_timeout: maximum number of seconds to wait
         for test to complete. If None, `DEFAULT_TEST_TIMEOUT` will be used.
@@ -26,10 +26,10 @@ def create_run_in_thread_decorator(test_timeout=None):
     """
 
     def run_in_thread_with_timeout_decorator(fun):
-        """Create a wrapper that will run the decorated method in a thread via
-        `_ThreadedTestWrapper` and return the value that is returned by the
-        given function, unless it exits with exception or times out, in which
-        case AssertionError will be raised
+        """
+        Create a wrapper that will run the decorated method in a thread via `_ThreadedTestWrapper`
+        and return the value that is returned by the given function, unless it exits with exception
+        or times out, in which case AssertionError will be raised.
 
         :param fun: function to run in thread
         :return: wrapper function
@@ -167,8 +167,8 @@ class _ThreadedTestWrapper:
 
     @staticmethod
     def _exc_info_to_str(exc_info) -> str:
-        """Convenience method for converting the value returned by
-        `sys.exc_info()` to a string.
+        """
+        Convenience method for converting the value returned by `sys.exc_info()` to a string.
 
         :param tuple exc_info: Value returned by `sys.exc_info()`.
         :return: A string representation of the given `exc_info`.

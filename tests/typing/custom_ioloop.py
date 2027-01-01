@@ -20,9 +20,8 @@ class _StructuralLoop:
     """
     Implements the whole interface without deriving from it.
 
-    Mirrors the class of the same name in
-    `tests/unit/selector_ioloop_adapter_tests.py`, which exercises the runtime
-    behavior. This one exists to be type-checked, not run.
+    Mirrors the class of the same name in `tests/unit/selector_ioloop_adapter_tests.py`, which
+    exercises the runtime behavior. This one exists to be type-checked, not run.
     """
 
     READ = 1

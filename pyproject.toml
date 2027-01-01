@@ -124,6 +124,7 @@ wrap-descriptions = 100
 pre-summary-newline = true
 close-quotes-on-newline = true
 force-one-line-summary = false
+break-on-hyphens = false
 
 [tool.hatch.envs.default]
 dependencies = [
